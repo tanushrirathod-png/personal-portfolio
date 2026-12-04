@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <nav>
+        <h2>My Portfolio</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+<section id="home">
+
+    <h3>Hello, I'm</h3>
+
+    <h1>Tanushri Rathod</h1>
+
+    <h2>Computer Science Engineering Student</h2>
+
+    <p>
+        I am a passionate engineering student interested
+        in Java Programming, Web Development and IoT.
+        I love learning new technologies and building projects.
+    </p>
+
+    <button>Download CV</button>
+
+<!-- About Section -->
+<section id="about">
+
+    <h1>About Me</h1>
+
+    <p>
+        Hello! I am Tanushri Rathod, a Computer Science
+        Engineering student specializing in IoT.
+
+        I am interested in programming, web development
+        and emerging technologies.
+
+        I enjoy learning new skills and creating
+        innovative projects.
+    </p>
+
+<!-- Skills Section -->
+<section id="skills">
+
+    <h1>My Technical Skills</h1>
+
+    <div class="skills-container">
+
+        <div class="skill">C Programming</div>
+
+        <div class="skill">Java</div>
+
+        <div class="skill">Python</div>
+
+        <div class="skill">HTML</div>
+
+        <div class="skill">CSS</div>
+
+        <div class="skill">JavaScript</div>
+
+        <div class="skill">SQL</div>
+
+        <div class="skill">Internet of Things (IoT)</div>
+
+    </div>
+
+<!-- Projects Section -->
+<section id="projects">
+
+    <h1>My Projects</h1>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+            <h2>Guess the Number</h2>
+            <p>A Java-based number guessing game.</p>
+        </div>
+
+        <div class="project-card">
+            <h2>Rock Paper Scissors</h2>
+            <p>A simple interactive game developed using Java.</p>
+        </div>
+
+        <div class="project-card">
+            <h2>Tic Tac Toe</h2>
+            <p>A two-player game developed using Java.</p>
+        </div>
+
+        <div class="project-card">
+            <h2>Connect Four</h2>
+            <p>A classic Connect Four game developed using Java.</p>
+        </div>
+
+    </div>
+
+<!-- Contact Section -->
+<section id="contact">
+
+    <h1>Contact Me</h1>
+
+    <p>Feel free to contact me for opportunities or collaborations.</p>
+
+    <form id="contactForm">
+
+        <input type="text" placeholder="Enter Your Name" required>
+
+        <input type="email" placeholder="Enter Your Email" required>
+
+        <textarea placeholder="Write Your Message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </section>
+
+    </form>
+
+</section>
+<script>
+const form = document.getElementById('contactForm');
+
+form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const name = form.querySelector('input[type="text"]').value;
+    const email = form.querySelector('input[type="email"]').value;
+    const message = form.querySelector('textarea').value;
+
+    const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, email, message })
+    });
+
+    const result = await response.json();
+    alert(result.message);
+});
+</script>
+</body>
+
+
+</html>
